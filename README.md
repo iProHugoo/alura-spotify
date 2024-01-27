@@ -1,7 +1,87 @@
-## [Link do Projeto Base](https://github.com/alura-cursos/spotify-imersao/tree/main)
-### [Guia de Mergulho do Projeto](https://grupoalura.notion.site/Imers-o-Front-End-Guia-de-Mergulho-53f23a8a959e43608524e08b22c585b9)
+# Spotify (Imersão Front-End)
 
--
+> Recriação da página inicial do Spotify, com busca de artistas.
+
+| | |
+|---|---|
+| **Origem** | Curso: Imersão Front-End, da Alura |
+| **Situação** | Concluído (2024) |
+| **Tecnologias** | HTML · CSS (Flexbox e Grid) · JavaScript · JSON Server |
+| **Versão em React** | [alura-spotify-react](https://github.com/iProHugoo/alura-spotify-react) |
+| **Projeto base** | [alura-cursos/spotify-imersao](https://github.com/alura-cursos/spotify-imersao) |
+
+<img src="docs/print.jpg" alt="Página inicial" width="760">
+
+*Página inicial.*
+
+## Sobre o projeto
+
+Recriar uma página conhecida é um bom treino: o resultado certo já existe, e o desafio é chegar nele. Aqui, a página inicial do Spotify foi refeita com HTML, CSS e JavaScript puros, durante a Imersão Front-End da Alura.
+
+É um projeto de estudo, sem ligação com o Spotify. Não toca música.
+
+## Funcionalidades
+
+- Menu lateral, topo com busca e rodapé, como no original.
+- Cartões por gênero, que se reorganizam conforme o tamanho da tela.
+- Busca de artistas enquanto se digita: os cartões dão lugar ao artista encontrado e voltam quando o campo fica vazio.
+
+## Tecnologias
+
+| Tecnologia | Para que serve aqui |
+|---|---|
+| HTML | Estrutura da página |
+| CSS Flexbox | Menu lateral, topo e rodapé |
+| CSS Grid e media queries | Cartões e adaptação à tela |
+| Variáveis do CSS | Cores num lugar só |
+| JavaScript (`fetch`) | Busca de artistas |
+| JSON Server | API de exemplo a partir de um arquivo JSON |
+
+## Como a busca funciona
+
+```mermaid
+flowchart LR
+    A[Campo de busca] --> B{Tem texto?}
+    B -- não --> C[Mostra os cartões]
+    B -- sim --> D[Pede os artistas à API]
+    D --> E[Mostra foto e nome]
+```
+
+O pedido vai para `http://localhost:3000/artists?name_like=<texto>`. O `name_like` é um recurso do JSON Server que acha o texto em qualquer parte do nome.
+
+## Estrutura de pastas
+
+```
+index.html                 a página
+script.js                  busca de artistas
+src/styles/                um arquivo de CSS para cada parte
+api-artists/artists.json   artistas de exemplo
+docs/                      imagem deste README
+```
+
+## Como rodar
+
+**Só a página:** abra o `index.html` no navegador.
+
+**Com a busca:** precisa do Node.js. Deixe a API de exemplo ligada:
+
+```bash
+npx json-server@0.17 api-artists/artists.json -p 3000
+```
+
+## Limitações
+
+- Os botões e links do menu são só visuais.
+- Se a busca encontra mais de um artista, a tela mostra apenas o último.
+
+## Material do curso
+
+[Guia da imersão](https://grupoalura.notion.site/Imers-o-Front-End-Guia-de-Mergulho-53f23a8a959e43608524e08b22c585b9)
+
+## O que vi no curso
+
+<details>
+<summary>Conteúdo por aula</summary>
 
 Aula 01: Revisão: HTML, CSS e JS na Prática
 
@@ -57,3 +137,9 @@ Nesta aula, você vai:
 Dar introdução a um projeto React;
 Utilizar o framework React para criar os componentes;
 Aprender as diferenças entre Angular e React.
+
+</details>
+
+## Autor
+
+Hugo Coelho · [GitHub](https://github.com/iProHugoo)
